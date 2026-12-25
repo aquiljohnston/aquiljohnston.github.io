@@ -5,6 +5,31 @@
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  // Light/dark theme toggle (initial theme is set inline in <head>)
+  const root = document.documentElement;
+  const themeToggle = document.getElementById("themeToggle");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  const applyTheme = (theme) => {
+    root.dataset.theme = theme;
+    themeColor?.setAttribute("content", theme === "light" ? "#ffffff" : "#0b0b0d");
+    themeToggle?.setAttribute(
+      "aria-label",
+      theme === "light" ? "Switch to dark mode" : "Switch to light mode"
+    );
+  };
+  applyTheme(root.dataset.theme === "light" ? "light" : "dark");
+
+  themeToggle?.addEventListener("click", () => {
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    applyTheme(next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Storage unavailable: the choice lasts for this visit only
+    }
+  });
+
   // Mobile nav toggle
   const header = document.querySelector(".site-header");
   const navToggle = document.getElementById("navToggle");
